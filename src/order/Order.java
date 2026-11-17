@@ -31,6 +31,24 @@ public class Order {
         observers.remove(observer);
     }
 
+    public boolean chooseBowl(Bowl bowl) {
+        if (bowl == null) {
+            return false;
+        }
+        this.bowl = bowl;
+        notifyObservers(EventType.BOWL_CHOSEN, "You chose " + bowl.getDescription() + ".");
+        return true;
+    }
+
+    public boolean applyCustomization(Bowl customized) {
+        if (customized == null || bowl == null) {
+            return false;
+        }
+        this.bowl = customized;
+        notifyObservers(EventType.CUSTOMIZATION_APPLIED, "Your bowl has been updated.");
+        return true;
+    }
+
     private void notifyObservers(EventType type, String message) {
         String description = "No bowl chosen yet";
         double price = 0.0;
