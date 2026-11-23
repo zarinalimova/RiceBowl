@@ -4,6 +4,8 @@ import model.Bowl;
 import observer.EventType;
 import observer.OrderEvent;
 import observer.OrderObserver;
+import payment.PaymentMethod;
+import payment.PaymentResult;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -46,6 +48,41 @@ public class Order {
         }
         this.bowl = customized;
         notifyObservers(EventType.CUSTOMIZATION_APPLIED, "Your bowl has been updated.");
+        return true;
+    }
+
+    public PaymentResult confirm(PaymentMethod method) {
+        if (method == null) {
+            return new PaymentResult(false, "No payment method was selected.");
+        }
+        if (status != OrderStatus.DRAFT) {
+            return new PaymentResult(false, "This order can no longer be changed.");
+        }
+        if (bowl == null) {
+            return new PaymentResult(false, "Please choose a bowl first.");
+        }
+        PaymentResult result;
+        try {
+            result = method.pay(bowl.getPrice());
+        } catch (RuntimeException e) {
+            result = null;
+        }
+        if (result == null) {
+            return new PaymentResult(false, "Sorry, the payment could not be completed.");
+        }
+        if (result.isSuccess()) {
+            status = OrderStatus.PLACED;
+            notifyObservers(EventType.ORDER_PLACED, "Your order has been placed. Thank you!");
+        }
+        return result;
+    }
+
+    public boolean cancel() {
+        if (status != OrderStatus.DRAFT) {
+            return false;
+        }
+        status = OrderStatus.CANCELLED;
+        notifyObservers(EventType.ORDER_CANCELLED, "Your order has been cancelled.");
         return true;
     }
 
