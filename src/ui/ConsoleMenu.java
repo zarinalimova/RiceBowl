@@ -1,8 +1,13 @@
 package ui;
 
+import decorator.AvocadoTopping;
 import decorator.CustomizationRules;
+import decorator.EdamameTopping;
+import decorator.EggTopping;
+import decorator.KimchiTopping;
 import decorator.LargeSize;
 import decorator.MediumSize;
+import decorator.NoriTopping;
 import decorator.SmallSize;
 import decorator.SoySauce;
 import decorator.SpicyMayoSauce;
@@ -55,15 +60,45 @@ public class ConsoleMenu {
             System.out.println("Customize your bowl:");
             System.out.println("1. Add a sauce");
             System.out.println("2. Choose a size");
-            System.out.println("3. Finish");
+            System.out.println("3. Add a topping");
+            System.out.println("4. Finish");
 
-            int choice = input.readInt("Please choose an option: ", 1, 3);
+            int choice = input.readInt("Please choose an option: ", 1, 4);
             if (choice == 1) {
                 addSauce();
             } else if (choice == 2) {
                 chooseSize();
+            } else if (choice == 3) {
+                addToppings();
             } else {
                 finished = true;
+            }
+        }
+    }
+
+    private void addToppings() {
+        boolean done = false;
+        while (!done) {
+            System.out.println("1. Egg");
+            System.out.println("2. Avocado");
+            System.out.println("3. Kimchi");
+            System.out.println("4. Edamame");
+            System.out.println("5. Nori");
+            System.out.println("0. Done with toppings");
+
+            int choice = input.readInt("Please choose a topping: ", 0, 5);
+            if (choice == 1) {
+                order.applyCustomization(new EggTopping(order.getBowl()));
+            } else if (choice == 2) {
+                order.applyCustomization(new AvocadoTopping(order.getBowl()));
+            } else if (choice == 3) {
+                order.applyCustomization(new KimchiTopping(order.getBowl()));
+            } else if (choice == 4) {
+                order.applyCustomization(new EdamameTopping(order.getBowl()));
+            } else if (choice == 5) {
+                order.applyCustomization(new NoriTopping(order.getBowl()));
+            } else {
+                done = true;
             }
         }
     }
