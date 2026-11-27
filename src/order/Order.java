@@ -56,6 +56,15 @@ public class Order {
         return true;
     }
 
+    public boolean undoLast() {
+        if (history.isEmpty()) {
+            return false;
+        }
+        bowl = history.pop();
+        notifyObservers(EventType.CUSTOMIZATION_UNDONE, "Your last change has been undone.");
+        return true;
+    }
+
     public PaymentResult confirm(PaymentMethod method) {
         if (method == null) {
             return new PaymentResult(false, "No payment method was selected.");
