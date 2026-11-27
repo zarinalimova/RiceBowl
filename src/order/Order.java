@@ -7,13 +7,16 @@ import observer.OrderObserver;
 import payment.PaymentMethod;
 import payment.PaymentResult;
 
+import java.util.ArrayDeque;
 import java.util.ArrayList;
+import java.util.Deque;
 import java.util.List;
 
 public class Order {
     private OrderStatus status = OrderStatus.DRAFT;
     private Bowl bowl = null;
     private final List<OrderObserver> observers = new ArrayList<>();
+    private final Deque<Bowl> history = new ArrayDeque<>();
 
     public OrderStatus getStatus() {
         return status;
@@ -37,6 +40,7 @@ public class Order {
         if (bowl == null) {
             return false;
         }
+        history.clear();
         this.bowl = bowl;
         notifyObservers(EventType.BOWL_CHOSEN, "You chose " + bowl.getDescription() + ".");
         return true;
@@ -46,6 +50,7 @@ public class Order {
         if (customized == null || bowl == null) {
             return false;
         }
+        history.push(bowl);
         this.bowl = customized;
         notifyObservers(EventType.CUSTOMIZATION_APPLIED, "Your bowl has been updated.");
         return true;
