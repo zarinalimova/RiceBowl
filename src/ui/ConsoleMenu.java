@@ -16,6 +16,10 @@ import factory.BowlFactory;
 import model.Bowl;
 import model.CustomizationCategory;
 import order.Order;
+import payment.CardPayment;
+import payment.CashPayment;
+import payment.EWalletPayment;
+import payment.PaymentMethod;
 import util.InputReader;
 
 import java.util.List;
@@ -51,7 +55,33 @@ public class ConsoleMenu {
 
         if (order.chooseBowl(factories.get(choice - 1).createBowl())) {
             customize();
+            showSummary();
         }
+    }
+
+    private void showSummary() {
+        Bowl bowl = order.getBowl();
+        System.out.println("Your order:");
+        System.out.println(bowl.getDescription());
+        System.out.println("Total: " + String.format(Locale.US, "$%.2f", bowl.getPrice()));
+    }
+
+    private PaymentMethod choosePayment() {
+        System.out.println("1. Card");
+        System.out.println("2. Cash");
+        System.out.println("3. E-wallet");
+
+        int choice = input.readInt("Please choose a payment method: ", 1, 3);
+        if (choice == 1) {
+            String number = input.readLine("Please enter your card number: ");
+            return new CardPayment(number);
+        }
+        if (choice == 2) {
+            int amount = input.readInt("Please enter the cash amount in whole dollars: ", 0, 1000);
+            return new CashPayment(amount);
+        }
+        String code = input.readLine("Please enter your 6-digit code: ");
+        return new EWalletPayment(code);
     }
 
     private void customize() {
