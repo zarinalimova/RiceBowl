@@ -20,6 +20,7 @@ import payment.CardPayment;
 import payment.CashPayment;
 import payment.EWalletPayment;
 import payment.PaymentMethod;
+import payment.PaymentResult;
 import util.InputReader;
 
 import java.util.List;
@@ -56,6 +57,26 @@ public class ConsoleMenu {
         if (order.chooseBowl(factories.get(choice - 1).createBowl())) {
             customize();
             showSummary();
+            processPayment();
+        }
+    }
+
+    private void processPayment() {
+        if (!input.confirm("Do you want to pay now?")) {
+            order.cancel();
+            return;
+        }
+        while (true) {
+            PaymentResult result = order.confirm(choosePayment());
+            System.out.println(result.getMessage());
+            if (result.isSuccess()) {
+                System.out.println("Enjoy your meal!");
+                return;
+            }
+            if (!input.confirm("Do you want to try again?")) {
+                order.cancel();
+                return;
+            }
         }
     }
 
