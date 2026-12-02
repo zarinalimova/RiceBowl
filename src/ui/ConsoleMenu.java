@@ -112,15 +112,20 @@ public class ConsoleMenu {
             System.out.println("1. Add a sauce");
             System.out.println("2. Choose a size");
             System.out.println("3. Add a topping");
-            System.out.println("4. Finish");
+            System.out.println("4. Undo last customization");
+            System.out.println("5. Finish");
 
-            int choice = input.readInt("Please choose an option: ", 1, 4);
+            int choice = input.readInt("Please choose an option: ", 1, 5);
             if (choice == 1) {
                 addSauce();
             } else if (choice == 2) {
                 chooseSize();
             } else if (choice == 3) {
                 addToppings();
+            } else if (choice == 4) {
+                if (!order.undoLast()) {
+                    System.out.println("There is nothing to undo yet.");
+                }
             } else {
                 finished = true;
             }
