@@ -37,6 +37,9 @@ public class Order {
     }
 
     public boolean chooseBowl(Bowl bowl) {
+        if (status != OrderStatus.DRAFT) {
+            return false;
+        }
         if (bowl == null) {
             return false;
         }
@@ -47,6 +50,9 @@ public class Order {
     }
 
     public boolean applyCustomization(Bowl customized) {
+        if (status != OrderStatus.DRAFT) {
+            return false;
+        }
         if (customized == null || bowl == null) {
             return false;
         }
@@ -57,6 +63,9 @@ public class Order {
     }
 
     public boolean undoLast() {
+        if (status != OrderStatus.DRAFT) {
+            return false;
+        }
         if (history.isEmpty()) {
             return false;
         }
